@@ -1,0 +1,20 @@
+# Virtual environments
+.venv/
+venv/
+
+# Secrets
+.env
+.env.*
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local documents and datasets
+documents/
+
+# macOS
+.DS_Store
+
+# Testing cache
+.pytest_cache/

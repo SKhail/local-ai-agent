@@ -38,7 +38,24 @@ with psycopg.connect(
 
         cur.execute("INSERT INTO messages (role, content) VALUES (%s, %s);", ("user", "Hi!"))
         cur.execute("SELECT * FROM messages;")
+
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS conversations (
+            conversation_id SERIAL PRIMARY KEY
+        );
+           
+        """)
+        print("Successfully created 'conversations' table!")
+        cur.execute("SELECT * FROM conversations;")
         print(cur.fetchall())
+        cur.execute("""
+            ALTER TABLE messages
+            ADD COLUMN conversation_id INT,
+            ADD CONSTRAINT fk_messages_conversations       
+                FOREIGN KEY (conversation_id)
+                REFERENCES conversations(conversation_id)
+            """)
+        
 
 
 
